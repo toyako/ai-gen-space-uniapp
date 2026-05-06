@@ -1,0 +1,193 @@
+/**
+ * AI 灵感·奇幻工坊 - 全局通用样式
+ * 动画、工具类、骨架屏
+ */
+
+/* ======================== 全局动画 ======================== */
+
+/* 淡入上移 */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 淡入缩放 */
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* 脉冲发光 */
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 10rpx rgba(161, 107, 253, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 25rpx rgba(161, 107, 253, 0.4);
+  }
+}
+
+/* 呼吸光圈 */
+@keyframes breathe {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+/* 骨架屏闪烁 */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* 流光扫过 */
+@keyframes lightSweep {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 200%;
+  }
+}
+
+/* 微弹效果 */
+@keyframes microBounce {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(0.97); }
+}
+
+/* ======================== 动画工具类 ======================== */
+
+.anim-fade-in {
+  animation: fadeInUp 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+.anim-fade-in-scale {
+  animation: fadeInScale 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+.anim-delay-1 { animation-delay: 0.05s; }
+.anim-delay-2 { animation-delay: 0.10s; }
+.anim-delay-3 { animation-delay: 0.15s; }
+.anim-delay-4 { animation-delay: 0.20s; }
+.anim-delay-5 { animation-delay: 0.25s; }
+.anim-delay-6 { animation-delay: 0.30s; }
+
+/* ======================== 骨架屏 ======================== */
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.04) 25%,
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(255, 255, 255, 0.04) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.8s infinite;
+  border-radius: $radius-md;
+}
+
+.skeleton-circle {
+  @extend .skeleton;
+  border-radius: 50%;
+}
+
+.skeleton-text {
+  @extend .skeleton;
+  height: 24rpx;
+  border-radius: $radius-xs;
+}
+
+.skeleton-text-sm {
+  @extend .skeleton;
+  height: 18rpx;
+  border-radius: $radius-xs;
+}
+
+/* ======================== 交互反馈 ======================== */
+
+/* 卡片按压 */
+.pressable {
+  transition: transform 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              box-shadow 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.pressable:active {
+  transform: scale(0.97);
+}
+
+/* 玻璃按钮按压 */
+.glass-pressable {
+  transition: background 0.2s, transform 0.15s;
+}
+
+.glass-pressable:active {
+  background: rgba(255, 255, 255, 0.12);
+  transform: scale(0.96);
+}
+
+/* ======================== 渐变文字 ======================== */
+
+.gradient-text {
+  background: linear-gradient(135deg, #a16bfd 0%, #6ec1ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ======================== 毛玻璃卡片 ======================== */
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(15px);
+  border: 1rpx solid rgba(255, 255, 255, 0.06);
+  border-radius: $radius-lg;
+}
+
+.glass-card-strong {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  border: 1rpx solid rgba(255, 255, 255, 0.10);
+  border-radius: $radius-lg;
+}
+
+/* ======================== 发光边框 ======================== */
+
+.glow-border {
+  position: relative;
+}
+
+.glow-border::after {
+  content: "";
+  position: absolute;
+  inset: -2rpx;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(161, 107, 253, 0.4), rgba(110, 193, 255, 0.2));
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.glow-border:active::after {
+  opacity: 1;
+}

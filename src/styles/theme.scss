@@ -1,0 +1,101 @@
+/**
+ * AI 灵感·奇幻工坊 - 全局主题变量
+ * 暗黑风格 + 毛玻璃 + 渐变色 + 微动画
+ */
+
+/* ======================== 颜色系统 ======================== */
+
+/* 主色调 - 紫蓝渐变系 */
+$primary: #a16bfd;
+$primary-light: #c4a0ff;
+$primary-dark: #7c3aed;
+$primary-gradient: linear-gradient(135deg, #a16bfd 0%, #6ec1ff 100%);
+$primary-gradient-h: linear-gradient(90deg, #a16bfd 0%, #6ec1ff 100%);
+
+/* 辅助色 */
+$accent-pink: #ff6b9d;
+$accent-coral: #ff6b6b;
+$accent-amber: #e6a23c;
+$accent-emerald: #67c23a;
+$accent-sky: #6ec1ff;
+
+/* 背景色 */
+$bg-deep: #0a0b10;
+$bg-card: rgba(255, 255, 255, 0.04);
+$bg-card-hover: rgba(255, 255, 255, 0.08);
+$bg-glass: rgba(255, 255, 255, 0.06);
+$bg-glass-strong: rgba(255, 255, 255, 0.10);
+
+/* 文字色 */
+$text-primary: #ffffff;
+$text-secondary: #a0a5c0;
+$text-muted: #6b7280;
+$text-hint: #555;
+
+/* 边框色 */
+$border-subtle: rgba(255, 255, 255, 0.06);
+$border-light: rgba(255, 255, 255, 0.10);
+$border-accent: rgba(161, 107, 253, 0.3);
+
+/* 阴影 */
+$shadow-card: 0 4rpx 20rpx rgba(0, 0, 0, 0.3);
+$shadow-glow: 0 0 20rpx rgba(161, 107, 253, 0.2);
+$shadow-glow-strong: 0 4rpx 24rpx rgba(161, 107, 253, 0.35);
+
+/* ======================== 尺寸系统 ======================== */
+
+/* 圆角 */
+$radius-xs: 8rpx;
+$radius-sm: 12rpx;
+$radius-md: 16rpx;
+$radius-lg: 20rpx;
+$radius-xl: 24rpx;
+$radius-pill: 999rpx;
+
+/* 间距 */
+$space-xs: 8rpx;
+$space-sm: 12rpx;
+$space-md: 16rpx;
+$space-lg: 24rpx;
+$space-xl: 32rpx;
+$space-2xl: 48rpx;
+
+/* ======================== 动画系统 ======================== */
+
+/* 缓动曲线 */
+$ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+$ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+$ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+
+/* 时长 */
+$duration-fast: 0.15s;
+$duration-normal: 0.25s;
+$duration-slow: 0.4s;
+
+/* ======================== 毛玻璃 ======================== */
+
+$blur-sm: blur(8px);
+$blur-md: blur(15px);
+$blur-lg: blur(20px);
+
+/* ======================== 字体 ======================== */
+
+$font-family: "Helvetica Neue", Helvetica, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+$font-size-xs: 20rpx;
+$font-size-sm: 24rpx;
+$font-size-base: 28rpx;
+$font-size-lg: 32rpx;
+$font-size-xl: 36rpx;
+$font-size-2xl: 44rpx;
+
+/* ======================== 行为色 (覆盖 uni-app 默认) ======================== */
+
+$uni-color-primary: $primary;
+$uni-color-success: $accent-emerald;
+$uni-color-warning: $accent-amber;
+$uni-color-error: $accent-coral;
+$uni-text-color: $text-primary;
+$uni-text-color-inverse: $bg-deep;
+$uni-text-color-grey: $text-muted;
+$uni-bg-color: $bg-deep;
+$uni-border-color: $border-subtle;
